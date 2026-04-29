@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cursor Multiverse</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Share+Tech+Mono&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Cursor hide overlay (hides default cursor) -->
+  <div id="cursor-layer">
+    <!-- Cursors injected by JS -->
+  </div>
+
+  <!-- Particle canvas background -->
+  <canvas id="bg-canvas"></canvas>
+
+  <!-- Landing Header -->
+  <header id="landing">
+    <div class="landing-inner">
+      <div class="title-wrap">
+        <h1 id="main-title">CURSOR<br/><span>MULTIVERSE</span></h1>
+        <p class="subtitle">Control is an illusion.</p>
+        <p class="sub2">You are not alone in here.</p>
+      </div>
+    </div>
+  </header>
+
+  <!-- UI Panel -->
+  <aside id="control-panel">
+    <div class="panel-header">
+      <span class="panel-dot cyan"></span>
+      <span class="panel-dot pink"></span>
+      <span class="panel-dot yellow"></span>
+      <span class="panel-title">CONTROL MODULE</span>
+    </div>
+
+    <div class="panel-section">
+      <label class="section-label">CURSOR ENTITIES</label>
+      <div class="toggle-row" id="toggle-lag">
+        <span class="toggle-color lag"></span>
+        <span class="toggle-name">LAG CURSOR</span>
+        <label class="switch"><input type="checkbox" id="cb-lag" checked><span class="slider"></span></label>
+      </div>
+      <div class="toggle-row" id="toggle-predict">
+        <span class="toggle-color predict"></span>
+        <span class="toggle-name">PREDICTIVE</span>
+        <label class="switch"><input type="checkbox" id="cb-predict" checked><span class="slider"></span></label>
+      </div>
+      <div class="toggle-row" id="toggle-random">
+        <span class="toggle-color random"></span>
+        <span class="toggle-name">RANDOM</span>
+        <label class="switch"><input type="checkbox" id="cb-random" checked><span class="slider"></span></label>
+      </div>
+      <div class="toggle-row" id="toggle-mirror">
+        <span class="toggle-color mirror"></span>
+        <span class="toggle-name">MIRROR</span>
+        <label class="switch"><input type="checkbox" id="cb-mirror" checked><span class="slider"></span></label>
+      </div>
+      <div class="toggle-row" id="toggle-magnetic">
+        <span class="toggle-color magnetic"></span>
+        <span class="toggle-name">MAGNETIC</span>
+        <label class="switch"><input type="checkbox" id="cb-magnetic" checked><span class="slider"></span></label>
+      </div>
+    </div>
+
+    <div class="panel-section">
+      <label class="section-label">CHAOS LEVEL <span id="chaos-value">50</span>%</label>
+      <input type="range" id="chaos-slider" min="1" max="100" value="50" class="neon-slider" />
+    </div>
+
+    <div class="panel-section btn-section">
+      <button id="btn-reset" class="neon-btn cyan-btn">⟳ RESET REALITY</button>
+      <button id="btn-insanity" class="neon-btn pink-btn">⚡ INSANITY MODE</button>
+    </div>
+
+    <div class="panel-section">
+      <label class="section-label">AUDIO</label>
+      <button id="btn-audio" class="neon-btn audio-btn">▶ PLAY AMBIENT</button>
+      <audio id="bg-audio" loop>
+        <!-- Place your audio file at: assets/audio/bgmusic.mp3 -->
+        <source src="assets/audio/bgmusic.mp3" type="audio/mpeg" />
+      </audio>
+    </div>
+
+    <div id="reality-status" class="status-line">
+      <span class="status-dot"></span>
+      <span id="status-text">STABLE</span>
+    </div>
+  </aside>
+
+  <!-- Interactive Zone -->
+  <main id="arena">
+    <div class="arena-grid">
+      <div class="magnetic-target" data-label="HOVER ME">ATTRACTOR_01</div>
+      <div class="magnetic-target" data-label="HOVER ME">ATTRACTOR_02</div>
+      <div class="magnetic-target" data-label="HOVER ME">ATTRACTOR_03</div>
+      <div class="magnetic-target" data-label="HOVER ME">ATTRACTOR_04</div>
+    </div>
+    <div id="ripple-container"></div>
+    <div id="distortion-overlay"></div>
+  </main>
+
+  <!-- Easter egg hint -->
+  <div id="easter-egg-hint">MOVE FAST TO BREAK REALITY</div>
+  <div id="easter-egg-screen">
+    <div class="ee-text">YOU FOUND THE VOID</div>
+    <div class="ee-sub">The cursors are free now.</div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
